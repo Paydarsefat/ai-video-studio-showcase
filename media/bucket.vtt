@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00.150 --> 00:03.515
+Why do five quick requests pass, but floods get blocked?
+
+00:03.635 --> 00:06.109
+Picture a bucket holding at most five tokens.
+
+00:06.229 --> 00:08.476
+Each request needs one token to pass.
+
+00:08.596 --> 00:10.857
+The limiter adds one back every second.
+
+00:10.977 --> 00:13.420
+A page load fires five requests together.
+
+00:13.539 --> 00:15.965
+Tokens were saved up, so all five pass.
+
+00:16.085 --> 00:18.660
+A sixth, right behind them, finds it empty.
+
+00:18.780 --> 00:21.478
+It's rejected, typically with a four twenty-nine.
+
+00:21.598 --> 00:24.202
+After five quiet seconds, the bucket's full again.
+
+00:24.322 --> 00:27.647
+Now a script sends a hundred requests per second, for ten seconds.
+
+00:27.767 --> 00:30.145
+Of those thousand, how many get through?
+
+00:31.765 --> 00:34.540
+About fifteen: five saved, plus ten refilled.
+
+00:34.660 --> 00:38.012
+Bucket size caps the burst, and refill rate caps the flood.
+
+00:38.132 --> 00:41.613
+Rule of thumb: size the bucket for your biggest normal burst.
+
+00:41.733 --> 00:44.994
+Set the refill rate to the steady pace you can afford per client.

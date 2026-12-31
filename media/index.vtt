@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00.150 --> 00:03.270
+Why can an index speed up reads but slow down writes?
+
+00:03.390 --> 00:06.542
+To find Zoe, the database may check every row.
+
+00:06.662 --> 00:09.487
+An index on name is a separate, sorted list.
+
+00:09.607 --> 00:11.727
+It can jump to the middle and skip half.
+
+00:11.847 --> 00:14.781
+Zoe's entry points to her row, after three checks.
+
+00:14.901 --> 00:17.505
+For a million rows, that's about twenty checks.
+
+00:17.625 --> 00:20.731
+Now we insert Eva, so what has to change?
+
+00:22.051 --> 00:24.697
+The table gets a new row, and so does the index.
+
+00:24.817 --> 00:27.744
+Eva must go in sorted order, which is extra work.
+
+00:27.864 --> 00:31.047
+Each added index usually means another write per insert.
+
+00:31.167 --> 00:34.823
+Indexes help reads search less, but writes must maintain more.

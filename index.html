@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>AI Video Studio</title>
+<meta name="description" content="AI Video Studio turns one technical question into a short, narrated explainer video. A showcase of finished examples.">
+<meta property="og:title" content="AI Video Studio">
+<meta property="og:description" content="One technical question in, one short narrated explainer out.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paydarsefat.github.io/ai-video-studio-showcase/">
+<meta property="og:image" content="https://paydarsefat.github.io/ai-video-studio-showcase/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+  <a class="brand" href="#main"><img src="icon.svg" alt="" width="32" height="32">AI Video Studio</a>
+  <nav aria-label="Page"><a href="#examples">Examples</a><a href="#how">How it works</a><a href="#lessons">Lessons</a></nav>
+  <span class="tag">Showcase</span>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+  <h1>Explain complex ideas with clear, short videos</h1>
+  <p class="lead">Ask one technical question. AI Video Studio writes the script, records the voice and animates the answer.</p>
+  <div class="cta"><a class="btn" href="#examples">Watch examples</a><button class="btn quiet" id="open" type="button">See it being made</button></div>
+
+  <div class="product">
+    <div class="pane"><h2>Question</h2><p class="ask">How does a token bucket rate limiter let short bursts through but still block floods?</p></div>
+    <div class="pane"><h2>Script</h2><ul class="lines" id="lines"><li>The limiter adds one back every second.</li><li>A page load fires five requests together.</li><li>Tokens were saved up, so all five pass.</li><li>A sixth, right behind them, finds it empty.</li></ul></div>
+    <div class="pane show"><h2>Video</h2>
+      <div class="screen"><video id="hero" muted loop playsinline preload="auto" poster="media/hero.jpg" src="media/hero.mp4" aria-label="Silent clip from the token bucket video"></video><button id="pause" type="button">Pause clip</button></div>
+      <button class="btn small" id="peek" type="button"><i></i>Play with sound</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap" id="examples">
+  <div class="head"><h2>See what it makes</h2><p>Three finished videos, each made from a single question.</p></div>
+  <div class="cards" role="tablist" aria-label="Examples"></div>
+
+  <!-- Future playground: make #question a text field, enable #create, and load the new result into #video. -->
+  <div class="studio" id="panel" role="tabpanel">
+    <div class="controls">
+      <div><h3>Question</h3><div class="composer"><p id="question"></p><div><span>Example</span><button id="create" class="btn small" type="button" disabled>Create video</button></div></div>
+      <p class="note">Creating your own videos isn't available yet. This demo plays finished examples.</p></div>
+      <div id="review"><h3>Version</h3><div id="versions" role="group" aria-label="Version"></div><div id="asks"></div></div>
+    </div>
+    <div class="canvas"><video id="video" controls playsinline preload="metadata"></video><p id="title"></p></div>
+    <details id="more"><summary>Transcript and details</summary>
+      <p class="hint">Select a sentence to jump to it.</p>
+      <ol id="script"></ol>
+      <p id="details"></p>
+    </details>
+  </div>
+</section>
+
+<section id="how"><div class="wrap">
+  <div class="head"><h2>You stay in control</h2><p>The studio does the production. You decide what's right.</p></div>
+  <ol class="steps">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><h3>Ask</h3><p>Start with one question. No storyboard, no editing.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9.5 13l2.2 2.3L16 11"/></svg><h3>Review</h3><p>Check the script and fix any fact before the video is made.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6M20 5v6h-6"/></svg><h3>Refine</h3><p>Ask for changes in plain words. Earlier versions are kept.</p></li>
+  </ol>
+</div></section>
+
+<section class="wrap" id="lessons">
+  <div class="head"><h2>Longer lessons, too</h2><p>Two connected Node.js lessons in Persian, published on YouTube.</p></div>
+  <div class="pair">
+    <a href="https://www.youtube.com/watch?v=29Y-srOy-BY"><img src="media/lesson-1.jpg" alt="" width="800" height="450" loading="lazy"><b>Inside Node.js: V8 and libuv</b><span>26 minutes</span></a>
+    <a href="https://www.youtube.com/watch?v=D-CXd_aUp0I"><img src="media/lesson-2.jpg" alt="" width="800" height="450" loading="lazy"><b>The Node.js event loop</b><span>24 minutes</span></a>
+  </div>
+</section>
+
+<section class="wrap" id="try"><div class="try">
+  <h2>Try it yourself, later</h2>
+  <p>The playground isn't open yet. Until then, the examples show what one question can become.</p>
+  <a class="btn" href="#examples">Watch examples</a>
+</div></section>
+</main>
+
+<footer class="wrap">
+  <p>Early version. It runs on one Mac, and a person reviews every video.</p>
+  <nav aria-label="Links"><a href="https://github.com/Paydarsefat">GitHub</a><a href="https://www.youtube.com/@BehindtheSystems-Fa">YouTube</a></nav>
+  <details><summary>Credits</summary><p>The three examples use a synthetic voice made with Qwen3-TTS (Apache-2.0). Scripts were drafted by AI and reviewed. Rendered with <a href="https://www.remotion.dev">Remotion</a> and <a href="https://ffmpeg.org">FFmpeg</a>. Fonts: Geist (<a href="fonts/LICENSE-geist.txt">SIL OFL 1.1</a>); in the videos, Inter and JetBrains Mono (SIL OFL 1.1). Videos and text: all rights reserved.</p></details>
+</footer>
+
+<dialog id="run" aria-label="A real run in the studio">
+  <div><b>A real run in the studio</b><button type="button" id="close">Close</button></div>
+  <video id="walk" controls playsinline preload="none" src="media/walkthrough.mp4"></video>
+  <p>A new question, script review, first version, one change, final version. 81 seconds, no sound, waiting shortened.</p>
+</dialog>
+<script src="runs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

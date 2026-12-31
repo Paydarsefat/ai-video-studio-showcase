@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00.150 --> 00:04.004
+A hundred requests arrive, so why a hundred identical queries?
+
+00:04.124 --> 00:07.036
+Product forty-two is popular, and served from cache.
+
+00:07.156 --> 00:09.094
+Then its cached copy expires.
+
+00:09.214 --> 00:11.682
+Requests now miss before anyone can refill it.
+
+00:11.802 --> 00:13.801
+So they all run the same slow query.
+
+00:13.921 --> 00:15.964
+That pile-up is a cache stampede.
+
+00:16.084 --> 00:19.085
+With one lock on that key, what should everyone else do?
+
+00:20.705 --> 00:24.014
+They wait, while only the lock holder queries the database.
+
+00:24.134 --> 00:26.666
+It refills the cache, then releases the lock.
+
+00:26.786 --> 00:29.288
+The others check the cache again and get a hit.
+
+00:29.408 --> 00:33.076
+Share the lock across servers, and expire it in case of crashes.
+
+00:33.196 --> 00:35.597
+A hundred requests, but about one query.
